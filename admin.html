@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b3a"><title>Teacher Dashboard | RK Computer Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body class="admin-page">
+<header class="admin-topbar"><a class="brand" href="/">
+  <img src="logo.png" alt="RK COMPUTER EDUCATION" class="brand-mark">
+  <span class="brand-copy"><b>RK COMPUTER EDUCATION</b><small>Management portal</small></span></a><div class="admin-top-actions"><span class="teacher-pill"><i></i> Teacher workspace</span><a href="/" class="student-link">View student page ↗</a></div></header>
+<main class="admin-shell">
+  <section class="admin-welcome"><div><div class="eyebrow">OVERVIEW / MANAGEMENT</div><h1>Good to see you, <span>Teacher.</span></h1><p>Manage your courses, scratch-card offers and student admission requests from one place.</p></div><div class="welcome-date"><span class="welcome-sun">✦</span><div><b>RK COMPUTER EDUCATION</b><small>TEACHER DASHBOARD</small></div></div></section>
+
+  <section class="login-panel" id="loginBox"><div class="login-icon">⌑</div><div class="login-copy"><h2>Teacher sign in</h2><p>Enter your dashboard password to continue.</p></div><div class="login-fields"><input id="password" type="password" placeholder="Enter teacher password" autocomplete="current-password"><button id="loginBtn" class="primary-btn">Unlock dashboard <span>→</span></button></div><p id="loginMsg" class="admin-message"></p></section>
+
+  <div id="dashboard" class="hidden">
+    <div class="dashboard-toolbar"><div><div class="eyebrow">LIVE SUMMARY</div><h2>Dashboard overview</h2></div><div class="toolbar-actions"><button id="refreshBtn" class="subtle-btn">↻ Refresh</button><button id="logoutBtn" class="subtle-btn">Sign out</button></div></div>
+    <section class="stat-grid">
+      <article class="stat-card stat-blue"><div class="stat-icon">▤</div><span>Total admissions</span><strong id="statTotal">0</strong><small>All student requests</small></article>
+      <article class="stat-card stat-amber"><div class="stat-icon">◷</div><span>Pending review</span><strong id="statPending">0</strong><small>Need your attention</small></article>
+      <article class="stat-card stat-green"><div class="stat-icon">✓</div><span>Approved</span><strong id="statApproved">0</strong><small>Confirmed requests</small></article>
+      <article class="stat-card stat-violet"><div class="stat-icon">▦</div><span>Active courses</span><strong id="statCourses">0</strong><small>Visible to students</small></article>
+    </section>
+
+    <section class="admin-section course-management">
+      <div class="section-head"><div><div class="eyebrow">COURSE CATALOGUE</div><h2>Courses & scratch-card offers</h2><p>Choose the fee and discount that students can reveal after selecting a course.</p></div><span class="section-mark">01</span></div>
+      <form id="addForm" class="add-course-form">
+        <label><span>Course name</span><input name="name" placeholder="e.g. Advanced Excel" required></label>
+        <label><span>Course fee (₹)</span><input name="fee" type="number" min="0" step="1" placeholder="5000" required></label>
+        <label><span>Scratch discount (%)</span><input name="discountPercent" type="number" min="0" max="100" step="1" value="10" required></label>
+        <button class="primary-btn">+ Add course</button>
+      </form>
+      <div class="discount-tip"><span>✦</span><p><b>How the scratch offer works:</b> the percentage you set here is shown to the student when they scratch the card. The discount applies only to one-time payment; half payment gets no discount.</p></div>
+      <p id="courseMsg" class="admin-message"></p>
+      <div id="courseList" class="course-list"></div>
+    </section>
+
+    <section class="admin-section admissions-section">
+      <div class="section-head"><div><div class="eyebrow">STUDENT MANAGEMENT</div><h2>Admission requests</h2><p>Review student information, payment selection and admission status.</p></div><span class="section-mark">02</span></div>
+      <div class="admission-tools"><label class="search-box"><span>⌕</span><input id="admissionSearch" placeholder="Search name, phone or course..."></label><select id="statusFilter"><option value="all">All statuses</option><option value="Pending review">Pending review</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select><button id="exportBtn" class="subtle-btn">↓ Export CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Payment</th><th>Pay now</th><th>Discount</th><th>Status</th><th>Details</th></tr></thead><tbody id="admissionRows"><tr><td colspan="7" class="empty-cell">Sign in to load admission requests.</td></tr></tbody></table></div>
+      <div class="table-foot"><span id="admissionCount">0 requests</span><span>Latest requests appear first</span></div>
+    </section>
+    <footer class="admin-footer"><span>RK COMPUTER CLASS</span><span>Teacher workspace • Keep student information private</span></footer>
+  </div>
+</main>
+
+<div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">ADMISSION DETAILS</div><h2 id="detailTitle">Student information</h2><div id="detailContent"></div></div>
+</div>
+<script src="admin.js"></script></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b3a">
+  <title>RK Computer Class | Admissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="student-page">
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="logo.png" alt="RK COMPUTER EDUCATION" class="brand-mark">
+      <span class="brand-copy"><b>RK COMPUTER EDUCATION</b><small>Learn today. Lead tomorrow.</small></span>
+    </a>
+    <nav class="header-nav"><span class="nav-status"><i></i> Admissions open</span><a class="teacher-link" href="/admin">Admin login <span>↗</span></a></nav>
+  </header>
+
+  <main class="student-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-line"></span> STUDENT ADMISSION PORTAL</div>
+        <h1>Turn your curiosity<br>into <span>real skills.</span></h1>
+        <p>Choose the right course, reveal your special offer and take the first step towards your future.</p>
+        <div class="hero-actions"><a href="#admission" class="hero-button">Apply for admission <span>↓</span></a><div class="hero-note"><span class="note-icon">✦</span><span><b>Special course offers</b><small>Scratch for discount</small></span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <img src="logo.png" alt="RK COMPUTER EDUCATION" class="mini-logo">
+            <span class="live-tag"><i></i> ENROLLMENT LIVE</span></div>
+          <div class="hero-card-label">YOUR NEXT CHAPTER</div>
+          <div class="hero-card-title">Learn.<br><em>Build.</em><br>Grow.</div>
+          <div class="hero-card-bottom"><span>RK COMPUTER EDUCATION</span><span class="arrow-circle">↗</span></div>
+        </div>
+        <div class="float-chip chip-top"><span>✦</span> Learn something new</div>
+        <div class="float-chip chip-bottom"><span class="chip-check">✓</span> Your journey starts here</div>
+      </div>
+      <div class="hero-bottom"><span>01 &nbsp; CHOOSE A COURSE</span><span>02 &nbsp; REVEAL YOUR OFFER</span><span>03 &nbsp; COMPLETE ADMISSION</span></div>
+    </section>
+
+    <section class="admission-section" id="admission">
+      <div class="section-intro"><div class="eyebrow">LET'S GET STARTED</div><h2>Your admission, <span>made simple.</span></h2><p>Fill in your details below. It only takes a few steps.</p></div>
+      <div class="admission-layout">
+        <aside class="side-info">
+          <div class="side-info-card">
+            <div class="side-icon">✦</div><div class="eyebrow light-eyebrow">A LITTLE EXTRA FOR YOU</div>
+            <h3>Every new skill<br>opens a new door.</h3>
+            <p>Explore the course, scratch your offer and choose a payment plan that works for you.</p>
+            <div class="side-divider"></div>
+            <div class="side-promise"><span>✓</span><div><b>100%</b><small>Lifetime backup support</small></div></div>
+            <div class="side-promise"><span>✓</span><div><b>Flexible payment plan</b><small>One-time or half payment</small></div></div>
+            <div class="side-promise"><span>✓</span><div><b>Offline payment & Online</b><small>Pay at the institute</small></div></div>
+          </div>
+          <div class="help-card"><span class="help-symbol">?</span><div><b>Need help?</b><small>Contact your course teacher for assistance with admission.</small></div></div>
+        </aside>
+
+        <section class="form-panel">
+          <div class="form-panel-head"><div><span class="form-step">STEP 01 <i>OF 01</i></span><h3>Student details</h3><p>Make sure your information is correct.</p></div>
+          <img src="logo.png" alt="RK COMPUTER CLASS" class="brand-mark">
+        </div>
+          <form id="admissionForm">
+            <div class="fields">
+              <label>Full name <span>*</span><input name="studentName" placeholder="e.g. Rahul Sharma" maxlength="80" required></label>
+              <label>Mobile number <span>*</span><input name="phone" placeholder="Enter 10-digit number" inputmode="tel" maxlength="15" required></label>
+              <label class="full">Your address <span>*</span><textarea name="address" rows="2" placeholder="House no., street, city..." required></textarea></label>
+              <label class="full">Choose your course <span>*</span><select id="courseSelect" name="courseId" required><option value="">Loading available courses...</option></select></label>
+            </div>
+
+            <div id="courseBox" class="coursebox hidden">
+              <div class="selected-course"><div><span class="eyebrow">SELECTED COURSE</span><h3 id="courseName">Course name</h3><p>Course investment</p></div><strong id="courseFee">₹0</strong></div>
+              <div class="scratcharea">
+                <div class="scratch-copy"><div><span class="eyebrow">A SURPRISE FOR YOU</span><h3>Scratch your card</h3><p>Reveal the special discount set by your teacher.</p></div><span class="gift-icon">✳</span></div>
+                <div class="scratchbox"><div class="revealed"><b id="scratchPercent">??% OFF</b><strong id="scratchCaption">Your offer is waiting</strong><small>For one-time payment</small></div><canvas id="scratchCanvas"></canvas></div>
+                <p id="scratchHelp" class="hint">Use your finger or mouse to scratch the card.</p>
+              </div>
+              <div class="payment-title"><span class="eyebrow">CHOOSE PAYMENT PLAN</span><small>Pick what suits you</small></div>
+              <div class="plans">
+                <label class="plan"><input type="radio" name="paymentPlan" value="full" checked><span class="plan-radio"></span><span class="plan-copy"><b>One-time payment</b><small>Pay once and enjoy your discount</small></span><strong id="fullAmount">₹0</strong></label>
+                <label class="plan"><input type="radio" name="paymentPlan" value="half"><span class="plan-radio"></span><span class="plan-copy"><b>Half payment</b><small>Pay 50% now • No discount</small></span><strong id="halfAmount">₹0</strong></label>
+              </div>
+              <div class="fee-summary">
+                <div><span>Discount applied</span><b id="discountValue">₹0</b></div>
+                <div><span>Course fee after discount</span><b id="finalFee">₹0</b></div>
+                <div class="pay-row"><span>Pay now</span><b id="payNow">₹0</b></div>
+                <div><span>Remaining balance</span><b id="remaining">₹0</b></div>
+              </div>
+              <div class="offline-note"><span>ⓘ</span><p><b>Offline payment</b><br>Payment will be collected at the institute by cash or UPI. Your admission request will be reviewed by the teacher.</p></div>
+            </div>
+            <button class="submit-button" id="submitButton" type="submit"><span>Submit admission request</span><b>→</b></button>
+            <p id="formMessage" class="message" role="status"></p>
+            <p class="privacy-note">By submitting, you confirm that the details provided are correct.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+    <footer class="site-footer"><a class="brand footer-brand" href="/">
+      <img src="logo.png" alt="RK COMPUTER EDUCATION" class="brand-mark">
+      <span class="brand-copy"><b>RK COMPUTER EDUCATION</b><small>Learn today. Lead tomorrow.</small></span></a><span>© 2026 RK Computer Education. All rights reserved.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
